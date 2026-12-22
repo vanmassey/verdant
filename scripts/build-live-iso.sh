@@ -78,7 +78,7 @@ set timeout=5
 set default=0
 menuentry "Start Verdant (live session)" {
     search --no-floppy --label VERDANT --set=root
-    linux /live/vmlinuz boot=verdant quiet splash
+    linux /live/vmlinuz boot=verdant loglevel=7 console=tty0 console=ttyS0
     initrd /live/initrd.img
 }
 menuentry "Start Verdant (diagnostic output)" {

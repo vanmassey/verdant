@@ -12,6 +12,10 @@ on:
       - "docs/LIVE-IMAGE.md"
       - "docs/TESTING.md"
 
+concurrency:
+  group: verdant-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: read
 

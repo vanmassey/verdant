@@ -1,0 +1,5 @@
+Distribution=Verdant Linux
+Base=Debian Stable
+Desktop=MATE
+Architecture=amd64
+Status=development

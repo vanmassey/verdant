@@ -66,6 +66,10 @@ install -D -m 0644 config/hostname "$ROOT/etc/hostname"
 install -D -m 0644 config/hosts "$ROOT/etc/hosts"
 mkdir -p "$ROOT/usr/share/verdant"
 install -m 0644 config/verdant-release "$ROOT/usr/share/verdant/release"
+install -D -m 0644 artwork/verdant-wallpaper.svg "$ROOT/usr/share/backgrounds/verdant/verdant-wallpaper.svg"
+install -D -m 0644 artwork/verdant-mark.svg "$ROOT/usr/share/icons/hicolor/scalable/apps/verdant.svg"
+install -D -m 0644 artwork/verdant-mark.svg "$ROOT/usr/share/pixmaps/verdant.svg"
+chroot "$ROOT" dconf update
 
 # Enable the desktop and network services for the eventual live/installed system.
 chroot "$ROOT" systemctl --root=/ enable NetworkManager.service lightdm.service systemd-resolved.service

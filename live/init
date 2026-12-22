@@ -53,12 +53,18 @@ mkdir -p /run/verdant-upper/upper /run/verdant-upper/work
 mount -t overlay overlay -o lowerdir=/run/verdant-lower,upperdir=/run/verdant-upper/upper,workdir=/run/verdant-upper/work /root || panic "Could not create writable overlay."
 
 mkdir -p /root/proc /root/sys /root/dev /root/run
+# Give the new root its own runtime filesystem. The old initramfs /run
+# contains the overlay upper/work directories; do not move it inside the
+# overlay root, which would create a mount dependency cycle.
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /root/run || panic "Could not prepare the new runtime directory."
 mount --move /proc /root/proc
 mount --move /sys /root/sys
 mount --move /dev /root/dev
-mount --move /run /root/run
 
 echo "Verdant live system starting." >/root/run/verdant-live-status
 echo "Verdant live system starting." >/dev/console 2>/dev/null || true
+# The overlay holds references to its lower/upper backing mounts. Detach the
+# initramfs runtime tree so switch_root can discard the old root cleanly.
+umount -l /run || true
 exec switch_root /root /sbin/init
 panic "switch_root returned unexpectedly."

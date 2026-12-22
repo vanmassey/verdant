@@ -3,7 +3,15 @@
 set -Eeuo pipefail
 ISO="${ISO:-$PWD/out/verdant-live-amd64.iso}"
 LOG="${LOG:-$PWD/out/qemu-live-boot.log}"
-OVMF="${OVMF:-/usr/share/OVMF/OVMF_CODE.fd}"
+OVMF="${OVMF:-}"
+if [[ -z "$OVMF" ]]; then
+  for candidate in /usr/share/OVMF/OVMF_CODE_4M.fd /usr/share/OVMF/OVMF_CODE.fd; do
+    if [[ -f "$candidate" ]]; then
+      OVMF="$candidate"
+      break
+    fi
+  done
+fi
 TIMEOUT_SECONDS="${TIMEOUT_SECONDS:-180}"
 
 [[ -f "$ISO" ]] || { echo "ISO not found: $ISO" >&2; exit 1; }

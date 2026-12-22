@@ -14,7 +14,7 @@ apt-get install -y --no-install-recommends \
   fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-color-emoji \
   pipewire wireplumber pavucontrol cups \
   ca-certificates curl less nano vim-tiny \
-  locales tzdata
+  locales tzdata dconf-cli dconf-service
 
 # Configure an unprivileged account for the live session. The image is
 # RAM-backed; the installer must later create a separate installed-system setup.

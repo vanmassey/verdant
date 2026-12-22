@@ -18,10 +18,11 @@
 - [ ] Consider legacy BIOS support after UEFI works
 
 ## 2. Installation
-- [ ] Choose and document installer design
-- [ ] Implement safe partitioning and bootloader installation
-- [ ] Create users and configure first boot
-- [ ] Test install, reboot, update, and recovery using disposable virtual disks
+- [x] Choose Calamares and document the installer design
+- [x] Add custom Calamares settings, branding, live-user removal, and package cleanup
+- [ ] Test source-media access, partitioning, and UEFI bootloader installation in a disposable VM
+- [ ] Verify live-only auto-login and passwordless sudo are absent from installed systems
+- [ ] Test user creation, first boot, update, shutdown, and recovery using disposable virtual disks
 
 ## 3. Desktop identity and quality
 - [x] Original SVG mark and wallpaper; system-wide MATE wallpaper default

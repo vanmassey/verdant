@@ -6,7 +6,7 @@ Verdant is an independent Linux distribution project for everyday computing. It 
 
 ## Status
 
-**Early development. No bootable ISO or installer has been verified yet.** The current work establishes the distribution-owned root filesystem build. Do not treat this repository as a usable operating system release.
+**Early development. The experimental ISO pipeline is implemented but not yet verified as a usable release. No installer exists.** Do not treat this repository as a production-ready operating system.
 
 ## Direction
 
@@ -27,11 +27,11 @@ The planned pipeline is deliberately explicit:
 5. Boot-test the image in a virtual machine.
 6. Implement and test a safe installer as a separate milestone.
 
-The current scripts cover the root filesystem stage only. A root filesystem archive is **not** a bootable ISO.
+The repository now includes an experimental UEFI ISO assembler and a QEMU smoke-test script. They still need to pass CI and demonstrate a successful live boot. See [Live image](docs/LIVE-IMAGE.md) and [Testing](docs/TESTING.md).
 
 ## Current development
 
-See [Architecture](docs/ARCHITECTURE.md), [Product direction](docs/PRODUCT-DIRECTION.md), and [Roadmap](docs/ROADMAP.md).
+See [Architecture](docs/ARCHITECTURE.md), [Product direction](docs/PRODUCT-DIRECTION.md), [Live image](docs/LIVE-IMAGE.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
 
 The root filesystem builder requires root privileges and should be run in a disposable Debian or Ubuntu build VM:
 

@@ -1,0 +1,62 @@
+#!/bin/sh
+# Verdant live init. Replaces the generated initramfs-tools /init at image build time.
+# This is an early-development boot path; do not use it for disk installation.
+set -eu
+
+PATH=/sbin:/bin:/usr/sbin:/usr/bin
+export PATH
+export VERDANT_LIVE=1
+
+panic() {
+  echo "Verdant live boot error: $*" >/dev/console 2>/dev/null || true
+  exec sh
+}
+
+mount -t proc proc /proc 2>/dev/null || true
+mount -t sysfs sysfs /sys 2>/dev/null || true
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+mkdir -p /run /dev/pts
+mount -t devpts devpts /dev/pts 2>/dev/null || true
+mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /run 2>/dev/null || true
+
+# Start udev and trigger coldplug so USB, NVMe, and optical storage drivers appear.
+if [ -x /sbin/udevd ]; then
+  /sbin/udevd --daemon || true
+elif [ -x /lib/systemd/systemd-udevd ]; then
+  /lib/systemd/systemd-udevd --daemon || true
+fi
+if command -v udevadm >/dev/null 2>&1; then
+  udevadm trigger --action=add --type=subsystems || true
+  udevadm trigger --action=add --type=devices || true
+  udevadm settle --timeout=15 || true
+fi
+
+mkdir -p /run/verdant-medium /run/verdant-lower /run/verdant-upper /run/verdant-work /root
+medium=/dev/disk/by-label/VERDANT
+attempt=0
+while [ ! -e "$medium" ] && [ "$attempt" -lt 60 ]; do
+  if command -v udevadm >/dev/null 2>&1; then
+    udevadm settle --timeout=1 || true
+  fi
+  sleep 1
+  attempt=$((attempt + 1))
+done
+[ -e "$medium" ] || panic "Could not find media labelled VERDANT. Check the ISO and try again."
+
+mount -o ro "$medium" /run/verdant-medium || panic "Could not mount the Verdant boot media."
+[ -f /run/verdant-medium/live/filesystem.squashfs ] || panic "The boot media has no live/filesystem.squashfs."
+mount -t squashfs -o loop,ro /run/verdant-medium/live/filesystem.squashfs /run/verdant-lower || panic "Could not mount the compressed root filesystem."
+
+mount -t tmpfs -o mode=0755,nosuid tmpfs /run/verdant-upper || panic "Could not create writable live layer."
+mkdir -p /run/verdant-upper/upper /run/verdant-upper/work
+mount -t overlay overlay -o lowerdir=/run/verdant-lower,upperdir=/run/verdant-upper/upper,workdir=/run/verdant-upper/work /root || panic "Could not create writable overlay."
+
+mkdir -p /root/proc /root/sys /root/dev /root/run
+mount --move /proc /root/proc
+mount --move /sys /root/sys
+mount --move /dev /root/dev
+mount --move /run /root/run
+
+echo "Verdant live system starting." >/root/run/verdant-live-status
+exec switch_root /root /sbin/init
+panic "switch_root returned unexpectedly."

@@ -34,7 +34,8 @@ jobs:
       - name: Check shell scripts
         run: |
           bash -n scripts/*.sh
-          shellcheck scripts/*.sh
+          bash -n live/init
+          shellcheck scripts/*.sh live/init
           python3 -m py_compile desktop/verdant-welcome.py
           python3 scripts/validate-calamares-config.py
       - name: Build root filesystem

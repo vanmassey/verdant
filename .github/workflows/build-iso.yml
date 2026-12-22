@@ -1,0 +1,47 @@
+name: Build Verdant experimental live ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main"]
+    paths:
+      - "scripts/**"
+      - "live/**"
+      - "config/**"
+      - ".github/workflows/build-iso.yml"
+      - "docs/LIVE-IMAGE.md"
+
+permissions:
+  contents: read
+
+jobs:
+  live-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install image assembly tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y debootstrap ca-certificates shellcheck initramfs-tools-core cpio gzip squashfs-tools xorriso grub-efi-amd64-bin dosfstools mtools
+      - name: Check shell scripts
+        run: |
+          bash -n scripts/*.sh
+          shellcheck scripts/*.sh
+      - name: Build root filesystem
+        run: |
+          sudo mkdir -p out
+          sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" bash scripts/build-rootfs.sh
+          sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" bash scripts/validate-rootfs.sh
+      - name: Assemble experimental live ISO
+        run: |
+          sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" OUT="$GITHUB_WORKSPACE/out/verdant-live-amd64.iso" WORK="$GITHUB_WORKSPACE/out/iso-work" bash scripts/build-live-iso.sh
+      - name: Publish ISO as workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdant-live-amd64-${{ github.sha }}
+          path: |
+            out/verdant-live-amd64.iso
+            out/verdant-live-amd64.iso.sha256
+          if-no-files-found: error
+          retention-days: 7

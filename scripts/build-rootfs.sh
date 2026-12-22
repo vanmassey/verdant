@@ -72,6 +72,13 @@ install -D -m 0644 artwork/verdant-mark.svg "$ROOT/usr/share/pixmaps/verdant.svg
 install -D -m 0755 desktop/verdant-welcome.py "$ROOT/usr/bin/verdant-welcome"
 install -D -m 0644 config/verdant-welcome.desktop "$ROOT/usr/share/applications/verdant-welcome.desktop"
 install -D -m 0644 config/verdant-welcome-autostart.desktop "$ROOT/etc/xdg/autostart/verdant-welcome.desktop"
+install -D -m 0644 config/verdant-installer.desktop "$ROOT/usr/share/applications/verdant-installer.desktop"
+install -D -m 0644 config/calamares/settings.conf "$ROOT/etc/calamares/settings.conf"
+for module_config in config/calamares/modules/*.conf; do
+  install -D -m 0644 "$module_config" "$ROOT/etc/calamares/modules/$(basename "$module_config")"
+done
+install -D -m 0644 config/calamares/branding/verdant/branding.desc "$ROOT/etc/calamares/branding/verdant/branding.desc"
+install -D -m 0644 artwork/verdant-mark.svg "$ROOT/etc/calamares/branding/verdant/verdant-mark.svg"
 chroot "$ROOT" dconf update
 
 # Enable the desktop and network services for the eventual live/installed system.

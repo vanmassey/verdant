@@ -74,6 +74,8 @@ chroot "$ROOT" systemctl --root=/ enable NetworkManager.service lightdm.service 
 rm -f "$ROOT/etc/resolv.conf"
 ln -s /run/systemd/resolve/stub-resolv.conf "$ROOT/etc/resolv.conf"
 
+# Keep dpkg-query format specifiers literal for the chroot command.
+# shellcheck disable=SC2016
 chroot "$ROOT" dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > "$(dirname "$ROOT")/package-manifest.tsv"
 echo "Root filesystem created at: $ROOT"
 echo "Package manifest: $(dirname "$ROOT")/package-manifest.tsv"

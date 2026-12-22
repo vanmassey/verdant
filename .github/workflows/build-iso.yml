@@ -33,6 +33,7 @@ jobs:
         run: |
           bash -n scripts/*.sh
           shellcheck scripts/*.sh
+          python3 -m py_compile desktop/verdant-welcome.py
       - name: Build root filesystem
         run: |
           sudo mkdir -p out

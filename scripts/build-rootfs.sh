@@ -43,8 +43,8 @@ mount -t sysfs sysfs "$ROOT/sys"
 mkdir -p "$ROOT/run"
 mount -t tmpfs tmpfs "$ROOT/run"
 
-# Provide working DNS during package installation; use the target's local
-# resolver configuration after the build rather than retaining host details.
+# Avoid writing through a resolver symlink that debootstrap may have created.
+rm -f "$ROOT/etc/resolv.conf"
 cp -L /etc/resolv.conf "$ROOT/etc/resolv.conf"
 
 cat > "$ROOT/etc/apt/sources.list" <<EOF
@@ -65,8 +65,12 @@ install -D -m 0644 config/hosts "$ROOT/etc/hosts"
 mkdir -p "$ROOT/usr/share/verdant"
 install -m 0644 config/verdant-release "$ROOT/usr/share/verdant/release"
 
-# Do not bake the builder's resolver configuration into the installed system.
-printf 'nameserver 127.0.0.53\noptions edns0 trust-ad\n' > "$ROOT/etc/resolv.conf"
+# Enable the desktop and network services for the eventual live/installed system.
+chroot "$ROOT" systemctl --root=/ enable NetworkManager.service lightdm.service systemd-resolved.service
+
+# systemd-resolved creates this target at runtime. Never retain the builder's DNS.
+rm -f "$ROOT/etc/resolv.conf"
+ln -s /run/systemd/resolve/stub-resolv.conf "$ROOT/etc/resolv.conf"
 
 chroot "$ROOT" dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > "$(dirname "$ROOT")/package-manifest.tsv"
 echo "Root filesystem created at: $ROOT"

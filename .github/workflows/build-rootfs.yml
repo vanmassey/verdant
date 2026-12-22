@@ -9,6 +9,8 @@ on:
       - "scripts/install-rootfs-packages.sh"
       - "scripts/validate-rootfs.sh"
       - "config/**"
+      - "artwork/**"
+      - "desktop/**"
       - ".github/workflows/build-rootfs.yml"
   pull_request:
     branches: ["main"]

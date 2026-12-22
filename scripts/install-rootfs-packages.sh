@@ -14,7 +14,7 @@ apt-get install -y --no-install-recommends \
   fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-color-emoji \
   pipewire wireplumber pavucontrol cups \
   ca-certificates curl less nano vim-tiny \
-  locales tzdata dconf-cli dconf-service
+  locales tzdata dconf-cli dconf-service python3-gi gir1.2-gtk-3.0 synaptic mate-control-center
 
 # Configure an unprivileged account for the live session. The image is
 # RAM-backed; the installer must later create a separate installed-system setup.

@@ -1,0 +1,77 @@
+name: Verdant CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verdant-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-boot-test:
+    name: Build root filesystem, ISO, and UEFI smoke test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            debootstrap schroot initramfs-tools-core cpio gzip \
+            squashfs-tools xorriso grub-efi-amd64-bin grub-common \
+            dosfstools mtools qemu-system-x86 ovmf shellcheck
+
+      - name: Check shell syntax
+        run: |
+          bash -n scripts/build-rootfs.sh
+          bash -n scripts/build-live-iso.sh
+          bash -n scripts/test-live-iso-qemu.sh
+          bash -n scripts/install-rootfs-packages.sh
+          sh -n live/init
+
+      - name: Lint shell scripts
+        run: |
+          shellcheck scripts/build-rootfs.sh scripts/build-live-iso.sh scripts/test-live-iso-qemu.sh scripts/install-rootfs-packages.sh
+
+      - name: Build Verdant root filesystem
+        run: sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" bash scripts/build-rootfs.sh
+
+      - name: Validate root filesystem
+        run: sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" bash scripts/validate-rootfs.sh
+
+      - name: Assemble experimental UEFI ISO
+        run: |
+          sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" \
+            OUT="$GITHUB_WORKSPACE/out/verdant-live-amd64.iso" \
+            WORK="$GITHUB_WORKSPACE/out/iso-work" \
+            bash scripts/build-live-iso.sh
+
+      - name: Smoke-test UEFI boot in QEMU
+        run: |
+          OVMF_PATH="$(find /usr/share -type f \( -name OVMF_CODE.fd -o -name OVMF_CODE_4M.fd \) -print -quit)"
+          test -n "$OVMF_PATH"
+          sudo env ISO="$GITHUB_WORKSPACE/out/verdant-live-amd64.iso" \
+            OVMF="$OVMF_PATH" LOG="$GITHUB_WORKSPACE/out/qemu-live-boot.log" \
+            TIMEOUT_SECONDS=180 bash scripts/test-live-iso-qemu.sh
+
+      - name: Upload ISO, checksum, and diagnostic logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verdant-live-amd64-${{ github.sha }}
+          path: |
+            out/verdant-live-amd64.iso
+            out/verdant-live-amd64.iso.sha256
+            out/package-manifest.tsv
+            out/qemu-live-boot.log
+          if-no-files-found: warn
+          retention-days: 7

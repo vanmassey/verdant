@@ -108,6 +108,7 @@ def add_action(title_text, description, button_text, command):
     outer.pack_start(card, False, False, 0)
 
 
+add_action("Install Verdant", "Install Verdant onto this computer. Back up important data first.", "Launch installer", ["pkexec", "calamares"])
 add_action("Software", "Review installed applications and manage packages.", "Open Synaptic", ["synaptic-pkexec"])
 add_action("System settings", "Adjust displays, keyboard, appearance, and other desktop settings.", "Settings", ["mate-control-center"])
 add_action("Files", "Browse documents, drives, and connected devices.", "Open files", ["caja"])

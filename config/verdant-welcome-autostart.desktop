@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Verdant Welcome
+Comment=Show the first-run welcome centre
+Exec=/usr/bin/verdant-welcome
+Icon=verdant
+Terminal=false
+X-GNOME-Autostart-enabled=true
+NoDisplay=true

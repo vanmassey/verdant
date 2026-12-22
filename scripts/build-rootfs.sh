@@ -72,7 +72,8 @@ install -D -m 0644 artwork/verdant-mark.svg "$ROOT/usr/share/pixmaps/verdant.svg
 chroot "$ROOT" dconf update
 
 # Enable the desktop and network services for the eventual live/installed system.
-chroot "$ROOT" systemctl --root=/ enable NetworkManager.service lightdm.service systemd-resolved.service
+systemctl --root="$ROOT" enable NetworkManager.service lightdm.service systemd-resolved.service
+systemctl --root="$ROOT" set-default graphical.target
 
 # systemd-resolved creates this target at runtime. Never retain the builder's DNS.
 rm -f "$ROOT/etc/resolv.conf"

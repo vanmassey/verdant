@@ -17,7 +17,7 @@ jobs:
   build-and-boot-test:
     name: Build root filesystem, ISO, and UEFI smoke test
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    timeout-minutes: 240
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -26,9 +26,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            debootstrap schroot initramfs-tools-core cpio gzip \
+            debootstrap ca-certificates initramfs-tools-core cpio gzip \
             squashfs-tools xorriso grub-efi-amd64-bin grub-common \
-            dosfstools mtools qemu-system-x86 ovmf shellcheck
+            dosfstools mtools qemu-system-x86 ovmf shellcheck python3-yaml
 
       - name: Check shell syntax
         run: |
@@ -40,7 +40,9 @@ jobs:
 
       - name: Lint shell scripts
         run: |
-          shellcheck scripts/build-rootfs.sh scripts/build-live-iso.sh scripts/test-live-iso-qemu.sh scripts/install-rootfs-packages.sh
+          shellcheck scripts/*.sh live/init
+          python3 -m py_compile desktop/verdant-welcome.py
+          python3 scripts/validate-calamares-config.py
 
       - name: Build Verdant root filesystem
         run: sudo env ROOT="$GITHUB_WORKSPACE/out/rootfs" bash scripts/build-rootfs.sh

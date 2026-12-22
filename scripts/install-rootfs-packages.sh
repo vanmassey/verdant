@@ -38,5 +38,18 @@ chmod 0440 /etc/sudoers.d/90-verdant-live
 systemctl enable lightdm NetworkManager
 systemctl set-default graphical.target
 
+install -d -m 0755 /etc/dconf/profile /etc/dconf/db/local.d
+cat > /etc/dconf/profile/user <<'PROFILE'
+user-db:user
+system-db:local
+PROFILE
+cat > /etc/dconf/db/local.d/01-verdant <<'DCONF'
+[org/mate/background]
+picture-filename='/usr/share/backgrounds/verdant/verdant-wallpaper.svg'
+picture-options='zoom'
+primary-color='#092b2a'
+secondary-color='#123c39'
+DCONF
+
 apt-get clean
 rm -rf /var/lib/apt/lists/*

@@ -57,6 +57,8 @@ mkdir -p /root/proc /root/sys /root/dev /root/run
 # contains the overlay upper/work directories; do not move it inside the
 # overlay root, which would create a mount dependency cycle.
 mount -t tmpfs -o mode=0755,nosuid,nodev tmpfs /root/run || panic "Could not prepare the new runtime directory."
+mkdir -p /root/run/verdant-media
+mount --move /run/verdant-medium /root/run/verdant-media || panic "Could not preserve the installer source media."
 mount --move /proc /root/proc
 mount --move /sys /root/sys
 mount --move /dev /root/dev

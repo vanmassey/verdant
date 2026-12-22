@@ -16,6 +16,26 @@ apt-get install -y --no-install-recommends \
   ca-certificates curl less nano vim-tiny \
   locales tzdata dconf-cli dconf-service python3-gi gir1.2-gtk-3.0 synaptic mate-control-center calamares squashfs-tools rsync
 
+# Ensure the generated initramfs contains the storage and overlay drivers
+# needed before the live root filesystem is available. These modules are part
+# of the Debian kernel package and are intentionally listed explicitly.
+install -d -m 0755 /etc/initramfs-tools
+cat > /etc/initramfs-tools/modules <<'INITRAMFS_MODULES'
+overlay
+squashfs
+loop
+isofs
+sr_mod
+sd_mod
+usb_storage
+uas
+xhci_pci
+ahci
+virtio_pci
+virtio_blk
+virtio_scsi
+INITRAMFS_MODULES
+
 # Configure an unprivileged account for the live session. The image is
 # RAM-backed; the installer must later create a separate installed-system setup.
 if ! id verdant >/dev/null 2>&1; then

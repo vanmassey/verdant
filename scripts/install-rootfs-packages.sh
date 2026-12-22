@@ -4,7 +4,7 @@ export DEBIAN_FRONTEND=noninteractive
 
 apt-get update
 apt-get install -y --no-install-recommends \
-  systemd-sysv systemd-resolved dbus \
+  systemd-sysv systemd-resolved dbus udev \
   linux-image-amd64 initramfs-tools \
   grub-pc-bin grub-efi-amd64-bin grub-common \
   xorriso squashfs-tools dosfstools mtools parted \

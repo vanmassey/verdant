@@ -29,7 +29,7 @@ The script intentionally refuses to overwrite existing work/output paths. Remove
 - The live account auto-logs in as `verdant` and has passwordless `sudo` for the disposable live session. This configuration is for the RAM-backed live image only; do not deploy this root filesystem as an installed system. The future installer must create a separate secure installed-system configuration.
 
 - This is an experimental UEFI live-image path. Legacy BIOS is not configured.
-- No disk installer is included.
+- An experimental Calamares installer configuration is included, but installation has not been tested; see [Installer](INSTALLER.md).
 - Successful ISO assembly is not equivalent to successful boot. Test in a disposable UEFI VM before considering the image usable.
 - The live writable layer is RAM-backed and its changes disappear at shutdown.
 - Firmware, graphics, networking, accessibility, shutdown, and overlay behavior still require explicit hardware/VM testing.

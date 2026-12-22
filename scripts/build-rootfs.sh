@@ -31,7 +31,9 @@ debootstrap --arch="$ARCH" --variant=minbase --components=main "$SUITE" "$ROOT" 
 
 cleanup() {
   for d in run sys proc dev/pts dev; do
-    mountpoint -q "$ROOT/$d" && umount -lf "$ROOT/$d" || true
+    if mountpoint -q "$ROOT/$d"; then
+      umount -lf "$ROOT/$d" || true
+    fi
   done
 }
 trap cleanup EXIT

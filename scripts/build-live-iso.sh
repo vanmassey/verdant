@@ -108,4 +108,4 @@ xorriso -as mkisofs \
 sha256sum "$OUT" > "$OUT.sha256"
 echo "Created experimental UEFI live ISO: $OUT"
 echo "SHA-256: $(cut -d' ' -f1 "$OUT.sha256")"
-echo "This image has not been boot-tested and contains no installer. Use a disposable VM."
+echo "The live image and Calamares installer are experimental; installation is untested. Use a disposable VM only."

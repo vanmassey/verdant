@@ -1,0 +1,14 @@
+---
+componentName: verdant
+strings:
+  productName: "Verdant"
+  shortProductName: "Verdant"
+  version: "0.1.0"
+  shortVersion: "0.1"
+  bootloaderEntryName: "Verdant"
+  productUrl: "https://github.com/vanmassey/verdant"
+  supportUrl: "https://github.com/vanmassey/verdant/issues"
+  knownIssuesUrl: "https://github.com/vanmassey/verdant/issues"
+  releaseNotesUrl: "https://github.com/vanmassey/verdant/releases"
+images:
+  productLogo: "verdant-mark.svg"

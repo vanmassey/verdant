@@ -10,7 +10,7 @@ apt-get install -y --no-install-recommends \
   xorriso squashfs-tools dosfstools mtools parted \
   mate-desktop-environment-core mate-desktop-environment-extras \
   lightdm network-manager network-manager-gnome \
-  sudo dbus-x11 policykit-1 udisks2 gvfs gvfs-backends \
+  sudo dbus-x11 polkitd pkexec udisks2 gvfs gvfs-backends \
   firefox-esr libreoffice-writer libreoffice-calc libreoffice-impress \
   atril engrampa eom pluma mate-system-monitor \
   fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-color-emoji \

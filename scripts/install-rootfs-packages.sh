@@ -7,12 +7,12 @@ apt-get install -y --no-install-recommends \
   systemd-sysv systemd-resolved dbus udev \
   linux-image-amd64 initramfs-tools \
   mate-desktop-environment-core mate-desktop-environment-extras \
-  lightdm lightdm-gtk-greeter network-manager network-manager-gnome \
+  lightdm lightdm-gtk-greeter network-manager network-manager-gnome mate-polkit \
   sudo dbus-x11 polkitd pkexec udisks2 gvfs gvfs-backends \
   firefox-esr libreoffice-writer libreoffice-calc libreoffice-impress \
   atril engrampa eom pluma mate-system-monitor \
   fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-color-emoji \
-  pipewire wireplumber pavucontrol cups \
+  pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol cups \
   ca-certificates curl less nano vim-tiny \
   locales tzdata dconf-cli dconf-service python3-gi gir1.2-gtk-3.0 synaptic mate-control-center
 

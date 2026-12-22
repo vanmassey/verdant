@@ -24,7 +24,8 @@
 - [ ] Test install, reboot, update, and recovery using disposable virtual disks
 
 ## 3. Desktop identity and quality
-- [ ] Original logo, wallpaper, theme, and MATE panel layout
+- [x] Original SVG mark and wallpaper; system-wide MATE wallpaper default
+- [ ] Cohesive GTK/icon theme and refined MATE panel layout
 - [ ] First-run welcome centre
 - [ ] Update workflow and recovery strategy
 - [ ] Hardware and firmware policy

@@ -1,0 +1,10 @@
+NAME="Verdant Linux"
+PRETTY_NAME="Verdant Linux (development build)"
+ID=verdant
+ID_LIKE=debian
+VERSION="0.1.0-dev"
+VERSION_ID="0.1.0"
+VERSION_CODENAME=development
+HOME_URL="https://github.com/vanmassey/verdant"
+SUPPORT_URL="https://github.com/vanmassey/verdant/issues"
+BUG_REPORT_URL="https://github.com/vanmassey/verdant/issues"

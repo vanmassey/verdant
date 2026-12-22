@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+# Build a Verdant root filesystem from Debian packages.
+# Run only in a disposable build VM; requires root privileges.
+set -Eeuo pipefail
+
+ROOT="${ROOT:-$PWD/out/rootfs}"
+ARCH="${ARCH:-amd64}"
+SUITE="${SUITE:-stable}"
+MIRROR="${MIRROR:-https://deb.debian.org/debian}"
+export DEBIAN_FRONTEND=noninteractive
+
+if [[ "${EUID}" -ne 0 ]]; then
+  echo "Run with sudo from a disposable build VM." >&2
+  exit 1
+fi
+if [[ "$ROOT" == "/" || -z "$ROOT" ]]; then
+  echo "Refusing unsafe ROOT path: $ROOT" >&2
+  exit 1
+fi
+if [[ -e "$ROOT" ]]; then
+  echo "Target already exists: $ROOT (remove it deliberately before rebuilding)." >&2
+  exit 1
+fi
+for cmd in debootstrap chroot mount umount mountpoint; do
+  command -v "$cmd" >/dev/null || { echo "Missing required tool: $cmd" >&2; exit 1; }
+done
+[[ -f scripts/install-rootfs-packages.sh ]] || { echo "Run this script from the repository root." >&2; exit 1; }
+
+mkdir -p "$(dirname "$ROOT")"
+debootstrap --arch="$ARCH" --variant=minbase --components=main "$SUITE" "$ROOT" "$MIRROR"
+
+cleanup() {
+  for d in run sys proc dev/pts dev; do
+    mountpoint -q "$ROOT/$d" && umount -lf "$ROOT/$d" || true
+  done
+}
+trap cleanup EXIT
+
+mount --bind /dev "$ROOT/dev"
+mount -t devpts devpts "$ROOT/dev/pts"
+mount -t proc proc "$ROOT/proc"
+mount -t sysfs sysfs "$ROOT/sys"
+mkdir -p "$ROOT/run"
+mount -t tmpfs tmpfs "$ROOT/run"
+
+# Provide working DNS during package installation; use the target's local
+# resolver configuration after the build rather than retaining host details.
+cp -L /etc/resolv.conf "$ROOT/etc/resolv.conf"
+
+cat > "$ROOT/etc/apt/sources.list" <<EOF
+deb $MIRROR $SUITE main
+deb $MIRROR ${SUITE}-updates main
+deb https://security.debian.org/debian-security ${SUITE}-security main
+EOF
+
+cp scripts/install-rootfs-packages.sh "$ROOT/tmp/install-rootfs-packages.sh"
+chmod 0755 "$ROOT/tmp/install-rootfs-packages.sh"
+chroot "$ROOT" /usr/bin/env DEBIAN_FRONTEND=noninteractive /tmp/install-rootfs-packages.sh
+rm -f "$ROOT/tmp/install-rootfs-packages.sh"
+
+install -D -m 0644 config/os-release "$ROOT/etc/os-release"
+install -D -m 0644 config/issue "$ROOT/etc/issue"
+install -D -m 0644 config/hostname "$ROOT/etc/hostname"
+install -D -m 0644 config/hosts "$ROOT/etc/hosts"
+mkdir -p "$ROOT/usr/share/verdant"
+install -m 0644 config/verdant-release "$ROOT/usr/share/verdant/release"
+
+# Do not bake the builder's resolver configuration into the installed system.
+printf 'nameserver 127.0.0.53\noptions edns0 trust-ad\n' > "$ROOT/etc/resolv.conf"
+
+chroot "$ROOT" dpkg-query -W -f='${binary:Package}\t${Version}\n' | sort > "$(dirname "$ROOT")/package-manifest.tsv"
+echo "Root filesystem created at: $ROOT"
+echo "Package manifest: $(dirname "$ROOT")/package-manifest.tsv"
+echo "This is not a bootable ISO; live boot and image assembly are separate stages."

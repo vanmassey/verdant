@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to Verdant
+Comment=Get started with your Verdant desktop
+Exec=/usr/bin/verdant-welcome
+Icon=verdant
+Terminal=false
+Categories=System;Settings;
+StartupNotify=true

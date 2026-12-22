@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Verdant mark</title>
+  <desc id="desc">A bright green leaf growing from a simple V-shaped valley on a deep forest background.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#123b31"/>
+      <stop offset="1" stop-color="#071d1a"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6f08b"/>
+      <stop offset="1" stop-color="#46c68b"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <path d="M95 143 190 357 256 235 322 357 417 143 345 143 284 278 256 222 228 278 167 143Z" fill="#eaf8df" opacity=".94"/>
+  <path d="M256 222c-3-74 49-126 142-139 0 91-45 145-142 139Z" fill="url(#leaf)"/>
+  <path d="M256 222c37-43 80-77 125-105" fill="none" stroke="#123b31" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+</svg>

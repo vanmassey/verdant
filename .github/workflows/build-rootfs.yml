@@ -4,8 +4,20 @@ on:
   workflow_dispatch:
   push:
     branches: ["main"]
+    paths:
+      - "scripts/build-rootfs.sh"
+      - "scripts/install-rootfs-packages.sh"
+      - "scripts/validate-rootfs.sh"
+      - "config/**"
+      - ".github/workflows/build-rootfs.yml"
   pull_request:
     branches: ["main"]
+    paths:
+      - "scripts/build-rootfs.sh"
+      - "scripts/install-rootfs-packages.sh"
+      - "scripts/validate-rootfs.sh"
+      - "config/**"
+      - ".github/workflows/build-rootfs.yml"
 
 concurrency:
   group: verdant-${{ github.workflow }}-${{ github.ref }}

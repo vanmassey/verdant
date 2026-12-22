@@ -5,7 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
   systemd-sysv systemd-resolved dbus udev \
-  linux-image-amd64 initramfs-tools grub-efi-amd64 grub-common \
+  linux-image-amd64 initramfs-tools grub-efi-amd64 grub-common efibootmgr \
   mate-desktop-environment-core mate-desktop-environment-extras \
   lightdm lightdm-gtk-greeter network-manager network-manager-gnome mate-polkit \
   sudo dbus-x11 polkitd pkexec udisks2 gvfs gvfs-backends \

@@ -6,8 +6,6 @@ apt-get update
 apt-get install -y --no-install-recommends \
   systemd-sysv systemd-resolved dbus udev \
   linux-image-amd64 initramfs-tools \
-  grub-pc-bin grub-efi-amd64-bin grub-common \
-  xorriso squashfs-tools dosfstools mtools parted \
   mate-desktop-environment-core mate-desktop-environment-extras \
   lightdm lightdm-gtk-greeter network-manager network-manager-gnome \
   sudo dbus-x11 polkitd pkexec udisks2 gvfs gvfs-backends \

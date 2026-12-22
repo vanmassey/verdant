@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Install Verdant
+Comment=Install Verdant Linux on this computer
+Exec=pkexec calamares
+Icon=verdant
+Terminal=false
+Categories=System;
+StartupNotify=true

@@ -68,5 +68,5 @@ echo "Verdant live system starting." >/root/dev/console 2>/dev/null || true
 # The overlay holds references to its lower/upper backing mounts. Detach the
 # initramfs runtime tree so switch_root can discard the old root cleanly.
 umount -l /run || true
-exec switch_root /root /sbin/init
+switch_root /root /sbin/init
 panic "switch_root returned unexpectedly."

@@ -64,6 +64,9 @@ for part in "$UNPACK/early" "$UNPACK/main"; do
 done
 install -m 0755 live/init "$MERGED/init"
 mkdir -p "$MERGED/dev" "$MERGED/proc" "$MERGED/sys" "$MERGED/run"
+# The chroot mounts are only needed while generating the initramfs. Unmount
+# them before snapshotting the root filesystem into SquashFS.
+cleanup
 (
   cd "$MERGED"
   find . -print0 | cpio --null --quiet -o --format=newc --owner=0:0 | gzip -9

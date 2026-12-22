@@ -7,9 +7,10 @@ The live image is assembled by Verdant scripts; this project does not use Debian
 1. Build and validate `out/rootfs` with the rootfs scripts.
 2. Generate a kernel-specific initramfs from the target root filesystem's installed modules.
 3. Replace the initramfs `/init` entrypoint with `live/init`, which locates ISO media labelled `VERDANT`, mounts `live/filesystem.squashfs`, creates a RAM-backed overlay, and switches to the live root.
-4. Compress the root filesystem with SquashFS.
-5. Create a UEFI GRUB standalone image and an ISO with a hybrid GPT layout.
-6. Produce a SHA-256 checksum.
+4. Configure the `verdant` live-session account, LightDM auto-login, graphical target, and original wallpaper; the live root is RAM-backed and changes are discarded at shutdown.
+5. Compress the root filesystem with SquashFS.
+6. Create a UEFI GRUB standalone image and an ISO with a hybrid GPT layout.
+7. Produce a SHA-256 checksum.
 
 ## Build
 

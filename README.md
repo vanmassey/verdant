@@ -6,7 +6,7 @@ Verdant is an independent Linux distribution project for everyday computing. It 
 
 ## Status
 
-**Early development. The experimental ISO pipeline is implemented but not yet verified as a usable release. No installer exists.** Do not treat this repository as a production-ready operating system.
+**Early development. The live ISO pipeline and Calamares installer configuration are experimental and have not been verified as a usable release.** Do not treat this repository as a production-ready operating system.
 
 ## Direction
 
@@ -25,13 +25,13 @@ The planned pipeline is deliberately explicit:
 3. Validate package state and emit a package manifest.
 4. Build a compressed root filesystem, live boot path, initramfs, and UEFI bootable ISO.
 5. Boot-test the image in a virtual machine.
-6. Implement and test a safe installer as a separate milestone.
+6. Validate the Calamares installation flow on disposable UEFI virtual disks before any public release.
 
-The repository now includes an experimental UEFI ISO assembler and a QEMU smoke-test script. They still need to pass CI and demonstrate a successful live boot. See [Live image](docs/LIVE-IMAGE.md) and [Testing](docs/TESTING.md).
+The repository now includes an experimental UEFI ISO assembler, QEMU smoke-test script, and Calamares installer configuration. They still need to pass CI and demonstrate successful live boot and installation. See [Live image](docs/LIVE-IMAGE.md), [Installer](docs/INSTALLER.md), and [Testing](docs/TESTING.md).
 
 ## Current development
 
-See [Architecture](docs/ARCHITECTURE.md), [Product direction](docs/PRODUCT-DIRECTION.md), [Live image](docs/LIVE-IMAGE.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
+See [Architecture](docs/ARCHITECTURE.md), [Product direction](docs/PRODUCT-DIRECTION.md), [Live image](docs/LIVE-IMAGE.md), [Installer](docs/INSTALLER.md), [Testing](docs/TESTING.md), and [Roadmap](docs/ROADMAP.md).
 
 The root filesystem builder requires root privileges and should be run in a disposable Debian or Ubuntu build VM:
 

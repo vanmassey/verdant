@@ -49,16 +49,27 @@ mount -t tmpfs tmpfs "$ROOT/run"
 rm -f "$ROOT/etc/resolv.conf"
 cp -L /etc/resolv.conf "$ROOT/etc/resolv.conf"
 
+# Use HTTP only for the initial chroot package install because a minbase
+# debootstrap rootfs may not yet contain the CA bundle. APT still verifies
+# signed repository metadata. Switch the finished system to HTTPS below.
+BOOTSTRAP_APT_MIRROR="${MIRROR/https:/http:}"
 cat > "$ROOT/etc/apt/sources.list" <<EOF
-deb $MIRROR $SUITE main
-deb $MIRROR ${SUITE}-updates main
-deb https://security.debian.org/debian-security ${SUITE}-security main
+deb $BOOTSTRAP_APT_MIRROR $SUITE main
+deb $BOOTSTRAP_APT_MIRROR ${SUITE}-updates main
+deb http://security.debian.org/debian-security ${SUITE}-security main
 EOF
 
 cp scripts/install-rootfs-packages.sh "$ROOT/tmp/install-rootfs-packages.sh"
 chmod 0755 "$ROOT/tmp/install-rootfs-packages.sh"
 chroot "$ROOT" /usr/bin/env DEBIAN_FRONTEND=noninteractive /tmp/install-rootfs-packages.sh
 rm -f "$ROOT/tmp/install-rootfs-packages.sh"
+
+# Keep HTTPS sources in the completed system after ca-certificates is installed.
+cat > "$ROOT/etc/apt/sources.list" <<EOF
+deb $MIRROR $SUITE main
+deb $MIRROR ${SUITE}-updates main
+deb https://security.debian.org/debian-security ${SUITE}-security main
+EOF
 
 install -D -m 0644 config/os-release "$ROOT/etc/os-release"
 install -D -m 0644 config/issue "$ROOT/etc/issue"

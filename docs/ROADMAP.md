@@ -26,7 +26,7 @@
 ## 3. Desktop identity and quality
 - [x] Original SVG mark and wallpaper; system-wide MATE wallpaper default
 - [ ] Cohesive GTK/icon theme and refined MATE panel layout
-- [ ] First-run welcome centre
+- [x] GTK first-run welcome centre with software, settings, files, and browser shortcuts
 - [ ] Update workflow and recovery strategy
 - [ ] Hardware and firmware policy
 - [ ] Accessibility, localization, and hardware test matrix

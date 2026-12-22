@@ -6,13 +6,16 @@
 - [ ] Root filesystem validation in CI
 - [ ] Publish package manifest as a CI artifact
 
-## 1. Bootable live image
-- [ ] Produce kernel and initramfs artifacts
-- [ ] Build compressed root filesystem
-- [ ] Implement live initramfs mounting and writable overlay
-- [ ] Configure UEFI bootloader and build ISO
-- [ ] Boot-test in QEMU and publish checksum
-- [ ] Add legacy BIOS support only after explicit testing
+## 1. Experimental live image
+- [x] Add SquashFS + RAM overlay image assembly script
+- [x] Add Verdant-owned initramfs live-root entrypoint
+- [x] Assemble a UEFI GRUB ISO with hybrid GPT layout
+- [x] Add UEFI QEMU smoke-test script and CI job
+- [ ] Get the full rootfs-to-ISO CI run passing
+- [ ] Verify QEMU reaches the live-root handoff
+- [ ] Verify the MATE desktop, networking, audio, shutdown, and reboot
+- [ ] Publish an ISO checksum only after successful tests
+- [ ] Consider legacy BIOS support after UEFI works
 
 ## 2. Installation
 - [ ] Choose and document installer design

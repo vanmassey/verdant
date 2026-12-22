@@ -5,7 +5,7 @@ export DEBIAN_FRONTEND=noninteractive
 apt-get update
 apt-get install -y --no-install-recommends \
   systemd-sysv systemd-resolved dbus udev \
-  linux-image-amd64 initramfs-tools \
+  linux-image-amd64 initramfs-tools grub-efi-amd64 grub-common \
   mate-desktop-environment-core mate-desktop-environment-extras \
   lightdm lightdm-gtk-greeter network-manager network-manager-gnome mate-polkit \
   sudo dbus-x11 polkitd pkexec udisks2 gvfs gvfs-backends \
@@ -14,7 +14,7 @@ apt-get install -y --no-install-recommends \
   fonts-dejavu fonts-liberation fonts-noto-core fonts-noto-color-emoji \
   pipewire pipewire-pulse pipewire-alsa wireplumber pavucontrol cups \
   ca-certificates curl less nano vim-tiny \
-  locales tzdata dconf-cli dconf-service python3-gi gir1.2-gtk-3.0 synaptic mate-control-center
+  locales tzdata dconf-cli dconf-service python3-gi gir1.2-gtk-3.0 synaptic mate-control-center calamares squashfs-tools rsync
 
 # Configure an unprivileged account for the live session. The image is
 # RAM-backed; the installer must later create a separate installed-system setup.

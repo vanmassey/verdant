@@ -62,7 +62,7 @@ mount --move /sys /root/sys
 mount --move /dev /root/dev
 
 echo "Verdant live system starting." >/root/run/verdant-live-status
-echo "Verdant live system starting." >/dev/console 2>/dev/null || true
+echo "Verdant live system starting." >/root/dev/console 2>/dev/null || true
 # The overlay holds references to its lower/upper backing mounts. Detach the
 # initramfs runtime tree so switch_root can discard the old root cleanly.
 umount -l /run || true

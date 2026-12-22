@@ -35,9 +35,6 @@ cat > /etc/sudoers.d/90-verdant-live <<'SUDOERS'
 verdant ALL=(ALL:ALL) NOPASSWD: ALL
 SUDOERS
 chmod 0440 /etc/sudoers.d/90-verdant-live
-systemctl enable lightdm NetworkManager
-systemctl set-default graphical.target
-
 install -d -m 0755 /etc/dconf/profile /etc/dconf/db/local.d
 cat > /etc/dconf/profile/user <<'PROFILE'
 user-db:user

@@ -45,6 +45,8 @@ def main():
         "etc/lightdm/lightdm.conf.d/50-verdant-live.conf",
         "etc/sudoers.d/90-verdant-live",
         "etc/polkit-1/rules.d/49-verdant-live-calamares.rules",
+        "etc/calamares/**",
+        "usr/share/applications/verdant-installer.desktop",
     ):
         require(path in excludes, f"installed system must exclude live-only privilege config: {path}")
 
